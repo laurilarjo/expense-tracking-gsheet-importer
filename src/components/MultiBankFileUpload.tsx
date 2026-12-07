@@ -5,6 +5,7 @@ import { Progress } from "@/components/ui/progress";
 import { CheckCircle2, Building2, User, BarChart3, Calendar, Euro, User as UserIcon, Tag, Loader2, CheckCircle, Upload, Eye } from "lucide-react";
 import { parseOPFile } from "@/lib/parsers/op-parse";
 import { parseOPCreditCardFile } from "@/lib/parsers/op-credit-card-parse";
+import { parseOPCreditCardCsvFile } from "@/lib/parsers/op-credit-card-csv-parse";
 import { parseNordeaFiFile } from "@/lib/parsers/nordea-fi-parse";
 import { parseNordeaSeFile } from "@/lib/parsers/nordea-se-parse";
 import { parseNorwegianFile } from "@/lib/parsers/norwegian-parse";
@@ -91,6 +92,8 @@ export const MultiBankFileUpload = ({ onUploadSuccess, onUploadError }: MultiBan
         transactions = await parseOPFile(file);
       } else if (bankKey === Bank.OP_CREDIT_CARD) {
         transactions = await parseOPCreditCardFile(file);
+      } else if (bankKey === Bank.OP_CREDIT_CARD_CSV) {
+        transactions = await parseOPCreditCardCsvFile(file);
       } else if (bankKey === Bank.NORDEA_FI) {
         transactions = await parseNordeaFiFile(file);
       } else if (bankKey === Bank.NORDEA_SE) {
@@ -256,7 +259,7 @@ export const MultiBankFileUpload = ({ onUploadSuccess, onUploadError }: MultiBan
           {uploadComplete[bankKey] ? (
             <CheckCircle2 className="h-10 w-10 text-green-500" />
           ) : (
-            <BankLogo bank={bankKey as Bank} className={(bankKey === Bank.OP || bankKey === Bank.OP_CREDIT_CARD) ? "h-16 w-16" : "h-26 w-26"} />
+            <BankLogo bank={bankKey as Bank} className={(bankKey === Bank.OP || bankKey === Bank.OP_CREDIT_CARD || bankKey === Bank.OP_CREDIT_CARD_CSV) ? "h-16 w-16" : "h-26 w-26"} />
           )}
           <div className="space-y-2">
             <p className="text-sm text-muted-foreground">

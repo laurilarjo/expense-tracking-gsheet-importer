@@ -5,9 +5,9 @@
  */
 describe('Settings: add user and payment providers', () => {
   const newUserName = 'Cypress Test User';
-  // 3 banks we will assign: OP Bank, OP Credit Card, Nordea Finland
+  // 3 banks we will assign: OP Bank, OP Credit Card (XML), Nordea Finland
   const bankIds = ['op', 'op-credit-card', 'nordea-fi'] as const;
-  const expectedBankNames = ['OP Bank', 'OP Credit Card', 'Nordea Finland'];
+  const expectedBankNames = ['OP Bank', 'OP Credit Card (XML)', 'Nordea Finland'];
 
   beforeEach(() => {
     cy.clearLocalStorage();
