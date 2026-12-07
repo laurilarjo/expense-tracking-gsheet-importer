@@ -11,6 +11,7 @@ export const BankLogo: React.FC<BankLogoProps> = ({ bank, className = "h-10 w-10
     switch (bank) {
       case Bank.OP:
       case Bank.OP_CREDIT_CARD:
+      case Bank.OP_CREDIT_CARD_CSV:
         return '/bank-logos/op.png';
       case Bank.NORDEA_FI:
         return '/bank-logos/nordea.png';

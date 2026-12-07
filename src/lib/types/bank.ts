@@ -3,6 +3,7 @@ export enum Bank {
   NORDEA_SE = 'nordea-se',
   OP = 'op',
   OP_CREDIT_CARD = 'op-credit-card',
+  OP_CREDIT_CARD_CSV = 'op-credit-card-csv',
   HANDELSBANKEN = 'handelsbanken',
   NORWEGIAN = 'norwegian',
   BINANCE = 'binance'
@@ -41,10 +42,17 @@ export const BANK_CONFIG: Record<Bank, BankInfo> = {
   },
   [Bank.OP_CREDIT_CARD]: {
     id: Bank.OP_CREDIT_CARD,
-    name: 'OP Credit Card',
+    name: 'OP Credit Card (XML)',
     sheetName: 'OPCreditCard',
     fileTypes: ['.xml'],
     delimiter: null
+  },
+  [Bank.OP_CREDIT_CARD_CSV]: {
+    id: Bank.OP_CREDIT_CARD_CSV,
+    name: 'OP Credit Card (CSV)',
+    sheetName: 'OPCreditCard',
+    fileTypes: ['.csv'],
+    delimiter: ';'
   },
   [Bank.HANDELSBANKEN]: {
     id: Bank.HANDELSBANKEN,
